@@ -8,272 +8,178 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- CSS VARIABLES & REUSABLE COMPONENT STYLES -->
     <style>
         :root {
-            /* Light Mode: Warm Pink & High Contrast Berry */
-            --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #ffe6ef 45%, #fff9fb 100%);
-            --bg-header: rgba(255, 255, 255, 0.85);
-            --bg-card: #ffffff;
-            --bg-nav-pill: #fff0f5;
-            --bg-nav-active: #ffffff;
-            --border-pink: #f7dce6;
-            --primary-pink: #ffb5d6;
-            --primary-light: #fff0f5;
-            --accent-berry: #d44d86;
-            --accent-hover: #b83a6f;
-            --text-dark: #3d1c2a;
-            --text-muted: #7a4b5e;
-            --card-shadow: 0 4px 20px -2px rgba(212, 77, 134, 0.08);
-            --card-shadow-hover: 0 12px 28px -4px rgba(212, 77, 134, 0.16);
+            --bg: #faf7f8; --card: #ffffff; --soft: #f2ecee;
+            --line: rgba(43, 30, 36, 0.10);
+            --text: #2b1e24; --sub: #5f4f56; --muted: #76656d;
+            --accent: #b03566; --accent-hover: #922a54; --on-accent: #ffffff;
         }
-
         html.dark {
-            /* Dark Mode: Deep Berry / Warm Wine Gradient (Satu Nuansa) */
-            --bg-gradient: linear-gradient(135deg, #170a10 0%, #26101b 45%, #1a0b12 100%);
-            --bg-header: rgba(28, 12, 20, 0.85);
-            --bg-card: #241019;
-            --bg-nav-pill: #331725;
-            --bg-nav-active: #472034;
-            --border-pink: #4a2336;
-            --primary-pink: #ff85b8;
-            --primary-light: #361827;
-            --accent-berry: #f0659e;
-            --accent-hover: #ff85b8;
-            --text-dark: #fcebf2;
-            --text-muted: #c99ab0;
-            --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
-            --card-shadow-hover: 0 12px 28px -4px rgba(240, 101, 158, 0.18);
+            --bg: #161214; --card: #201a1d; --soft: #2a2327;
+            --line: rgba(244, 236, 239, 0.10);
+            --text: #f4ecef; --sub: #c9bcc2; --muted: #a2939a;
+            --accent: #ee87ae; --accent-hover: #f4a3c1; --on-accent: #2b101b;
         }
+        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            transition: background 0.35s ease, color 0.35s ease;
-        }
+        .header-adaptive, .footer-adaptive, .mobile-menu-adaptive { background-color: var(--card); border-color: var(--line); }
+        .header-adaptive { background-color: var(--bg); }
+        .card-warm { background-color: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: border-color .15s ease, background-color .15s ease; }
+        a.card-warm:hover, div.card-warm.cursor-pointer:hover { border-color: var(--accent); }
 
-        /* Header & Footer Adaptive */
-        .header-adaptive {
-            background-color: var(--bg-header);
-            border-color: var(--border-pink);
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
+        .btn-primary, .btn-secondary { height: 44px; padding: 0 20px; border-radius: 8px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; transition: background-color .15s ease; }
+        .btn-primary { background: var(--accent); color: var(--on-accent); }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary { border-color: var(--line); color: var(--text); }
+        .btn-secondary:hover { background: var(--soft); }
 
-        .footer-adaptive {
-            background-color: var(--bg-card);
-            border-color: var(--border-pink);
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
+        .meta { font-size: 12px; font-weight: 500; color: var(--muted); }
+        .hand { font-family: 'Caveat', cursive; font-weight: 600; line-height: 1.15; }
 
-        .mobile-menu-adaptive {
-            background-color: var(--bg-card);
-            border-color: var(--border-pink);
-        }
+        /* Cetakan foto */
+        .print { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 12px 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+        .print-photo { border-radius: 2px; overflow: hidden; background: var(--soft); position: relative; }
+        .print-caption { padding: 8px 4px 12px; }
 
-        /* Reusable Card Component */
-        .card-warm {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-pink);
-            border-radius: 1.5rem;
-            box-shadow: var(--card-shadow);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .card-warm:hover {
-            box-shadow: var(--card-shadow-hover);
-            transform: translateY(-2px);
-        }
+        .nav-tab { height: 40px; padding: 0 12px; font-size: 14px; font-weight: 500; color: var(--sub); border-radius: 8px; transition: color .15s ease, background-color .15s ease; }
+        .nav-tab:hover { color: var(--text); background: var(--soft); }
+        .nav-tab.active { color: var(--text); background: var(--soft); }
 
-        /* Reusable Buttons */
-        .btn-primary {
-            background-color: var(--accent-berry);
-            color: #ffffff;
-            padding: 0.85rem 1.75rem;
-            border-radius: 1rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            box-shadow: 0 4px 14px rgba(212, 77, 134, 0.25);
-            transition: all 0.2s ease;
-        }
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(212, 77, 134, 0.35);
-        }
+        .theme-toggle-btn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); color: var(--sub); display: inline-flex; align-items: center; justify-content: center; transition: background-color .15s ease; }
+        .theme-toggle-btn:hover { background: var(--soft); }
 
-        .btn-secondary {
-            background-color: var(--bg-card);
-            color: var(--text-dark);
-            border: 1px solid var(--border-pink);
-            padding: 0.85rem 1.75rem;
-            border-radius: 1rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            transition: all 0.2s ease;
-        }
-        .btn-secondary:hover {
-            background-color: var(--primary-light);
-            border-color: var(--primary-pink);
-        }
+        .text-main { color: var(--text); }
+        .text-sub { color: var(--sub); }
+        .text-accent { color: var(--accent); }
+        .border-adaptive { border-color: var(--line); }
+        .bg-pill { background-color: var(--soft); }
 
-        /* Badge Warm Component */
-        .badge-warm {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.35rem 0.9rem;
-            border-radius: 9999px;
-            background-color: var(--primary-light);
-            border: 1px solid var(--border-pink);
-            color: var(--accent-berry);
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
+        .masonry-2-col { column-count: 2; column-gap: 20px; }
+        @media (max-width: 640px) { .masonry-2-col { column-count: 1; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 20px; display: block; width: 100%; text-align: left; }
 
-        /* Nav Tabs */
-        .nav-container-pill {
-            background-color: var(--bg-nav-pill);
-            border-color: var(--border-pink);
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .animate-fade-in { animation: fadeIn .25s ease-out; }
+        @media (prefers-reduced-motion: reduce) { .animate-fade-in { animation: none; } }
 
-        .nav-tab {
-            padding: 0.5rem 1.25rem;
-            font-size: 0.875rem;
-            font-weight: 700;
-            border-radius: 9999px;
-            transition: all 0.2s ease;
-            color: var(--text-muted);
+        /* ===== Warna-warni & gerak ===== */
+        :root {
+            --card: rgba(255,255,255,.76); --soft: rgba(168,60,170,.12); --line: rgba(112,26,92,.16);
+            --text: #2a0b22; --sub: #5b2a4e; --muted: #74456a; --accent: #a81c63; --on-accent: #fff;
+            --grad: linear-gradient(120deg, #be185d, #7e22ce 55%, #831843);
+            --title: linear-gradient(90deg, #be185d, #7e22ce, #831843, #be185d);
+            --page: linear-gradient(135deg, #ffd1e8, #ead7ff 35%, #ffc2d6 65%, #dccbff);
         }
-        .nav-tab:hover {
-            color: var(--text-dark);
+        html.dark {
+            --card: rgba(24,8,22,.74); --soft: rgba(216,110,255,.16); --line: rgba(255,170,224,.18);
+            --text: #fff0fa; --sub: #e3c3da; --muted: #bf9ab8; --accent: #ff86c3; --on-accent: #fff;
+            --title: linear-gradient(90deg, #ff86c3, #c99bff, #ff7aa2, #ff86c3);
+            --page: linear-gradient(135deg, #08030a, #3b0a24 35%, #2a0d47 68%, #0b040d);
         }
-        .nav-tab.active {
-            background-color: var(--bg-nav-active);
-            color: var(--accent-berry);
-            box-shadow: 0 2px 8px rgba(212, 77, 134, 0.15);
-        }
+        html { background: #12050f; }
+        body { background: transparent; isolation: isolate; }
+        body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: var(--page); background-size: 300% 300%; animation: drift 14s ease-in-out infinite alternate; }
+        body::after { content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+            background: radial-gradient(circle at 25% 30%, rgba(236,72,153,.30), transparent 32%), radial-gradient(circle at 75% 65%, rgba(147,51,234,.28), transparent 34%), radial-gradient(circle at 60% 20%, rgba(159,18,57,.22), transparent 28%);
+            animation: float-bg 18s ease-in-out infinite alternate; }
+        @keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+        @keyframes float-bg { from { transform: translate(-6%, -4%) scale(1); } to { transform: translate(6%, 5%) scale(1.1); } }
 
-        /* Theme Toggle Button */
-        .theme-toggle-btn {
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 9999px;
-            background-color: var(--bg-nav-pill);
-            border: 1px solid var(--border-pink);
-            color: var(--accent-berry);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease;
-        }
-        .theme-toggle-btn:hover {
-            background-color: var(--accent-berry);
-            color: #ffffff;
-            transform: rotate(15deg) scale(1.05);
-        }
+        .header-adaptive { background: var(--card); backdrop-filter: blur(14px); }
+        #photo-modal .footer-adaptive, .mobile-menu-adaptive, #toast { background: #fff2fa; }
+        html.dark #photo-modal .footer-adaptive, html.dark .mobile-menu-adaptive, html.dark #toast { background: #1d0a1b; }
 
-        /* Text Utilities Mapped to CSS Vars */
-        .text-main { color: var(--text-dark); }
-        .text-sub { color: var(--text-muted); }
-        .text-accent { color: var(--accent-berry); }
-        .border-adaptive { border-color: var(--border-pink); }
-        .bg-pill { background-color: var(--primary-light); }
+        #hero-title, #hero-subtitle, main h2.text-main { background: var(--title); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+        @keyframes shine { to { background-position: 300% 0; } }
 
-        /* Masonry 2 Kolom Layout */
-        .masonry-2-col {
-            column-count: 2;
-            column-gap: 1.25rem;
-        }
-        @media (max-width: 640px) {
-            .masonry-2-col {
-                column-count: 1;
-            }
-        }
-        .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 1.25rem;
-        }
+        .btn-primary, .nav-tab.active { background: var(--grad); color: #fff; }
+        .nav-tab.active:hover { background: var(--grad); color: #fff; }
+        .btn-primary:hover { background: var(--grad); filter: brightness(1.12); }
+        .btn-primary, .btn-secondary, .nav-tab { border-radius: 999px; }
+        .btn-primary, .btn-secondary { transition: transform .2s ease, filter .2s ease, background-color .2s ease; }
+        .btn-primary:hover, .btn-secondary:hover { transform: translateY(-3px) rotate(-1deg); }
+        .btn-primary:active, .btn-secondary:active { transform: scale(.96); }
 
-        /* Animation */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
+        .card-warm { border-radius: 24px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+        a.card-warm:hover, div.card-warm.cursor-pointer:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 16px 32px -12px rgba(147,51,234,.5); }
+        .icon-tile { background: var(--grad); color: #fff; transition: transform .25s ease; }
+        .card-warm:hover .icon-tile { transform: rotate(-10deg) scale(1.12); }
+        #social-grid-container > :nth-child(3n+2) .icon-tile { background: linear-gradient(135deg, #7e22ce, #1b0620); }
+        #social-grid-container > :nth-child(3n) .icon-tile { background: linear-gradient(135deg, #9f1239, #db2777); }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-pink);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-berry);
+        .print { background: linear-gradient(160deg, #fff, #ffe8f5 60%, #efe0ff); box-shadow: 0 10px 28px -10px rgba(90,10,80,.45); transition: transform .3s ease, box-shadow .3s ease; }
+        .print .text-main, .print .hand { color: #2a0b22; }
+        .print .meta { color: #74456a; }
+        .print:hover { transform: translateY(-6px) rotate(0deg) scale(1.02); box-shadow: 0 20px 40px -12px rgba(147,51,234,.6); }
+        .masonry-item { transform: rotate(-1.2deg); }
+        .masonry-item:nth-child(even) { transform: rotate(1.2deg); }
+        .masonry-2-col { padding: 8px; }
+
+        .hero-float { animation: bob 5s ease-in-out infinite; }
+        @keyframes bob { 0%, 100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -12px; rotate: 1.5deg; } }
+        .page-view:not(.hidden) #social-grid-container > * { animation: pop .5s ease backwards; }
+        #social-grid-container > :nth-child(2n) { animation-delay: .08s !important; }
+        #social-grid-container > :nth-child(3n) { animation-delay: .16s !important; }
+        @keyframes pop { from { opacity: 0; translate: 0 24px; scale: .94; } }
+        .reveal { opacity: 0; translate: 0 32px; }
+        .reveal.shown { opacity: 1; translate: 0 0; transition: opacity .5s ease, translate .5s ease, transform .3s ease, box-shadow .3s ease; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 
-<body class="min-h-full flex flex-col antialiased selection:bg-[#ffb5d6] selection:text-[#3d1c2a]">
+<body class="min-h-full flex flex-col antialiased">
 
     <!-- NOTIFICATION TOAST -->
-    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 bg-[#3d1c2a] text-white px-5 py-3 rounded-2xl shadow-2xl border border-[#f0659e]/40 flex items-center space-x-3 pointer-events-none">
-        <i class="fa-solid fa-circle-check text-rose-300 text-lg"></i>
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-[transform,opacity] duration-200 z-[60] card-warm text-main px-4 py-3 shadow-lg flex items-center space-x-3 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-accent text-base"></i>
         <span id="toast-message" class="text-sm font-semibold">Teks disalin!</span>
     </div>
 
     <!-- STICKY NAVBAR HEADER -->
-    <header class="sticky top-0 z-40 header-adaptive backdrop-blur-md border-b shadow-sm">
+    <header class="sticky top-0 z-40 header-adaptive border-b">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
+            <div class="flex items-center justify-between h-16">
                 
                 <!-- Logo & Brand Header -->
                 <button onclick="switchPage('home')" class="flex items-center space-x-3 group focus:outline-none">
-                    <div class="w-10 h-10 rounded-2xl bg-[#d44d86] flex items-center justify-center text-white shadow-md shadow-rose-400/30 group-hover:scale-105 transition-transform">
+                    <div class="w-10 h-10 rounded-lg bg-pill flex items-center justify-center text-accent">
                         <i class="fa-solid fa-camera text-lg"></i>
                     </div>
                     <div class="text-left">
-                        <span id="brand-title" class="text-lg font-extrabold tracking-tight text-main block leading-none">TresnaLens</span>
+                        <span id="brand-title" class="text-lg font-semibold text-main block leading-none">TresnaLens</span>
                         <span id="brand-subtitle" class="text-xs font-semibold text-sub">Website tresna ceritanya</span>
                     </div>
                 </button>
 
                 <!-- Desktop Navigation Bar + Dark/Light Toggle -->
                 <div class="hidden md:flex items-center space-x-3">
-                    <nav class="flex items-center space-x-1 nav-container-pill p-1.5 rounded-full border">
+                    <nav class="flex items-center space-x-1 ">
                         <button onclick="switchPage('home')" id="nav-btn-home" class="nav-tab flex items-center gap-2">
-                            <i class="fa-solid fa-house text-xs"></i>Home
+                            Home
                         </button>
                         <button onclick="switchPage('gallery')" id="nav-btn-gallery" class="nav-tab flex items-center gap-2">
-                            <i class="fa-solid fa-images text-xs"></i>Gallery
+                            Gallery
                         </button>
                         <button onclick="switchPage('about')" id="nav-btn-about" class="nav-tab flex items-center gap-2">
-                            <i class="fa-solid fa-user text-xs"></i>About Me
+                            About Me
                         </button>
                         <button onclick="switchPage('social')" id="nav-btn-social" class="nav-tab flex items-center gap-2">
-                            <i class="fa-solid fa-share-nodes text-xs"></i>Social Media
+                            Social Media
                         </button>
                     </nav>
 
                     <!-- Tombol Dark Mode / Light Mode di sebelah Social Media -->
-                    <button onclick="toggleTheme()" id="theme-toggle-desktop" aria-label="Ganti Tema Gelap/Terang" title="Ganti Mode Gelap / Terang" class="theme-toggle-btn focus:outline-none shadow-sm">
+                    <button onclick="toggleTheme()" id="theme-toggle-desktop" aria-label="Ganti Tema Gelap/Terang" title="Ganti Mode Gelap / Terang" class="theme-toggle-btn">
                         <i id="theme-icon-desktop" class="fa-solid fa-moon text-base"></i>
                     </button>
                 </div>
@@ -292,17 +198,17 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden mobile-menu-adaptive border-b px-4 pt-3 pb-5 space-y-2">
-            <button onclick="switchPage('home')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-bold text-main hover:bg-pill">
-                <i class="fa-solid fa-house w-6 text-accent"></i>Home
+            <button onclick="switchPage('home')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-medium text-main hover:bg-pill">
+                <i class="fa-solid fa-house w-8 text-sub"></i>Home
             </button>
-            <button onclick="switchPage('gallery')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-bold text-main hover:bg-pill">
-                <i class="fa-solid fa-images w-6 text-accent"></i>Gallery
+            <button onclick="switchPage('gallery')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-medium text-main hover:bg-pill">
+                <i class="fa-solid fa-images w-8 text-sub"></i>Gallery
             </button>
-            <button onclick="switchPage('about')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-bold text-main hover:bg-pill">
-                <i class="fa-solid fa-user w-6 text-accent"></i>About Me
+            <button onclick="switchPage('about')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-medium text-main hover:bg-pill">
+                <i class="fa-solid fa-user w-8 text-sub"></i>About Me
             </button>
-            <button onclick="switchPage('social')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-bold text-main hover:bg-pill">
-                <i class="fa-solid fa-share-nodes w-6 text-accent"></i>Social Media
+            <button onclick="switchPage('social')" class="flex items-center w-full px-4 py-3 rounded-xl text-base font-medium text-main hover:bg-pill">
+                <i class="fa-solid fa-share-nodes w-8 text-sub"></i>Social Media
             </button>
         </div>
     </header>
@@ -316,49 +222,35 @@
                 
                 <!-- Hero Text & Action -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="badge-warm">
-                        <i class="fa-solid fa-sparkles"></i> Halaman page rumah home
-                    </div>
-                    
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-main tracking-tight leading-tight">
-                        <span id="hero-title">Haiiii Pengunjung!,</span> <br class="hidden sm:inline">
+                    <h1 class="text-4xl sm:text-5xl font-semibold text-main tracking-tight leading-tight">
+                        <span id="hero-title">Haiiii pengunjung,</span> <br class="hidden sm:inline">
                         <span id="hero-subtitle" class="text-accent">selamat datang :></span>
                     </h1>
                     
-                    <p id="hero-desc" class="text-base sm:text-lg text-sub max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                    <p id="hero-desc" class="text-base sm:text-lg text-sub max-w-xl mx-auto lg:mx-0 leading-relaxed">
                         Ini adalah website yang isinya ga terlalu menarik sih, bingung juga mau isi apa :v
                     </p>
                     
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
                         <button onclick="switchPage('gallery')" class="btn-primary">
                             <i class="fa-solid fa-images"></i>
-                            <span>Lihat Foto Fotoku! :></span>
+                            <span>Lihat foto-fotoku :></span>
                         </button>
                         <button onclick="switchPage('about')" class="btn-secondary">
                             <i class="fa-solid fa-user"></i>
-                            <span>Tentang Aku</span>
+                            <span>Tentang aku</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Hero Image Showcase -->
-                <div class="lg:col-span-5 relative">
-                    <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <div class="absolute -top-6 -left-6 w-64 h-64 bg-[#ffb5d6]/25 rounded-full blur-3xl pointer-events-none"></div>
-                        
-                        <div class="card-warm overflow-hidden cursor-pointer group" onclick="openModalById(1)">
-                            <div class="relative h-[420px] sm:h-[460px] overflow-hidden">
-                                <img id="hero-featured-image" src="Galeri/foto1.jpeg" 
-                                     alt="Foto Utama Tresna" 
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#3d1c2a]/90 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-rose-200">apaan nih</span>
-                                    <h3 class="text-xl font-bold mt-1">Tresna ?</h3>
-                                </div>
-                            </div>
+                <div class="lg:col-span-5">
+                    <button type="button" class="hero-float print block w-full max-w-sm mx-auto text-center" onclick="openModalById(1)">
+                        <div class="print-photo aspect-[3/4]">
+                            <img id="hero-featured-image" src="Galeri/foto1.jpeg" alt="Foto utama Tresna" class="w-full h-full object-cover">
                         </div>
-                    </div>
+                        <div class="print-caption hand text-3xl text-main">apaan nih, Tresna?</div>
+                    </button>
                 </div>
 
             </div>
@@ -367,12 +259,10 @@
         <!-- PAGE 2: GALLERY (Masonry 2 Kolom) -->
         <section id="page-gallery" class="page-view hidden space-y-8">
             <div class="pb-6 border-b border-adaptive max-w-3xl">
-                <div class="badge-warm mb-3">
-                    <i class="fa-solid fa-images"></i> Foto & Video Tresna
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-main tracking-tight">Kumpulan Foto & Video tresna ?</h2>
-                <p class="text-sub text-sm sm:text-base mt-2 font-medium">
-                    yaaaaa foto foto sama video aku sih, kebanyakan foto kospley wehwhewhehweh.
+                
+                <h2 class="text-3xl font-semibold text-main tracking-tight">Kumpulan foto & video Tresna</h2>
+                <p class="text-sub text-base mt-2">
+                    yaaaaa foto-foto sama video aku sih, kebanyakan foto kospley wehwhewhehweh
                 </p>
             </div>
 
@@ -386,20 +276,18 @@
         <section id="page-about" class="page-view hidden space-y-10">
             
             <!-- Profil Ringkas -->
-            <div class="card-warm p-8 sm:p-12">
+            <div class="card-warm p-6 sm:p-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     
                     <div class="lg:col-span-4 flex justify-center">
-                        <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-3xl overflow-hidden shadow-lg border-4 border-adaptive bg-pill">
+                        <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-2xl overflow-hidden bg-pill">
                             <img id="about-avatar" src="Galeri/foto1.jpeg" alt="Foto Profil Tresna" class="w-full h-full object-cover">
                         </div>
                     </div>
 
                     <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
-                        <div class="badge-warm">
-                            <i class="fa-solid fa-user"></i> kenali aku!
-                        </div>
-                        <h2 id="about-title" class="text-3xl sm:text-4xl font-extrabold text-main tracking-tight">
+                        
+                        <h2 id="about-title" class="text-3xl font-semibold text-main tracking-tight">
                             Halooooo, aku Tresnaa
                         </h2>
                         
@@ -436,18 +324,16 @@
 
         <!-- PAGE 4: SOCIAL MEDIA & GAMING -->
         <section id="page-social" class="page-view hidden space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-3">
-                <div class="badge-warm">
-                    <i class="fa-solid fa-share-nodes"></i> Kontak & Akun Game!
-                </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-main tracking-tight">Media Sosial, Kontak & Game Tresna</h2>
-                <p class="text-sub text-sm sm:text-base font-medium">
-                    Hubungi aku, mampir ke sosmed, atau mabar bareng lewat daftar akun di bawah ini!
+            <div class="max-w-3xl space-y-2">
+                
+                <h2 class="text-3xl font-semibold text-main tracking-tight">Sosmed, kontak & game Tresna</h2>
+                <p class="text-sub text-base">
+                    Hubungi aku, mampir ke sosmed, atau mabar bareng lewat akun di bawah ini
                 </p>
             </div>
 
             <!-- Social Cards Grid -->
-            <div id="social-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <div id="social-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- Dynamic rendering via JS -->
             </div>
         </section>
@@ -458,31 +344,31 @@
     <footer class="mt-auto footer-adaptive border-t py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-xl bg-[#d44d86] text-white flex items-center justify-center font-bold text-xs shadow-sm">(⁠≧⁠▽⁠≦⁠)</div>
-                <span class="text-sm font-extrabold text-main">Tresna's Website</span>
+                <div class="text-sm text-accent">(⁠≧⁠▽⁠≦⁠)</div>
+                <span class="text-sm font-semibold text-main">Tresna's Website</span>
             </div>
-            <p class="text-xs text-sub font-semibold">
-                dibuat buat karena iseng mwehhehhe.
+            <p class="meta">
+                dibuat karena iseng mwehhehhe
             </p>
         </div>
     </footer>
 
     <!-- POP-UP LIGHTBOX MODAL -->
-    <div id="photo-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         
         <!-- Backdrop Blur Gelap -->
-        <div class="fixed inset-0 bg-[#1a0a11]/85 backdrop-blur-md transition-opacity" onclick="closeModal()"></div>
+        <div class="fixed inset-0 bg-black/80" onclick="closeModal()"></div>
 
         <!-- Card Pop-Up Container -->
-        <div class="relative w-full max-w-5xl footer-adaptive rounded-3xl shadow-2xl border border-adaptive overflow-hidden z-10 transform scale-95 transition-transform duration-300 flex flex-col md:flex-row max-h-[90vh]">
+        <div class="relative w-full max-w-5xl footer-adaptive rounded-2xl shadow-2xl border border-adaptive overflow-hidden z-10 transform scale-95 transition-transform duration-300 flex flex-col md:flex-row max-h-[90vh]">
             
             <!-- Tombol Tutup (X) -->
-            <button onclick="closeModal()" aria-label="Tutup Pop-up" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#3d1c2a]/70 hover:bg-[#d44d86] text-white flex items-center justify-center backdrop-blur-sm transition-all focus:outline-none">
+            <button onclick="closeModal()" aria-label="Tutup Pop-up" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
             <!-- SISI KIRI: Media Pop-up (Foto / Video) -->
-            <div class="w-full md:w-3/5 bg-slate-950 flex items-center justify-center relative min-h-[340px] md:min-h-[520px] overflow-hidden">
+            <div class="w-full md:w-3/5 bg-black flex items-center justify-center relative min-h-[340px] md:min-h-[520px] overflow-hidden">
                 <!-- 1. Tampilan Gambar -->
                 <img id="modal-image" src="" alt="Detail Foto Pop-up" class="max-h-[65vh] md:max-h-[85vh] w-full object-contain p-2 hidden">
                 
@@ -492,10 +378,10 @@
                 </video>
                 
                 <!-- Tombol Navigasi Kiri & Kanan -->
-                <button onclick="navigateModal(-1)" aria-label="Media Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center backdrop-blur-md transition-all focus:outline-none">
+                <button onclick="navigateModal(-1)" aria-label="Media Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button onclick="navigateModal(1)" aria-label="Media Selanjutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center backdrop-blur-md transition-all focus:outline-none">
+                <button onclick="navigateModal(1)" aria-label="Media Selanjutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -504,8 +390,8 @@
             <div class="w-full md:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto footer-adaptive">
                 
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span id="modal-category" class="badge-warm">
+                    <div class="flex items-center gap-3">
+                        <span id="modal-category" class="meta">
                             Fotografi
                         </span>
                         <span id="modal-counter" class="text-xs font-semibold text-sub">
@@ -513,7 +399,7 @@
                         </span>
                     </div>
 
-                    <h3 id="modal-title" class="text-2xl font-bold text-main leading-snug">
+                    <h3 id="modal-title" class="text-2xl font-semibold text-main leading-snug">
                         Judul Media
                     </h3>
 
@@ -524,7 +410,7 @@
                         <div class="flex items-start gap-3">
                             <i class="fa-solid fa-camera text-accent mt-0.5 w-4 text-center"></i>
                             <div>
-                                <span class="font-bold text-main">Perangkat / Sumber:</span>
+                                <span class="font-medium text-main">Perangkat:</span>
                                 <span id="modal-camera" class="ml-1">--</span>
                             </div>
                         </div>
@@ -532,8 +418,8 @@
 
                     <!-- Deskripsi & Kisah Media -->
                     <div class="pt-2">
-                        <h4 class="text-xs font-extrabold text-sub uppercase tracking-wider mb-2">Cerita momen ini</h4>
-                        <p id="modal-description" class="text-main text-xs sm:text-sm leading-relaxed font-medium">
+                        <h4 class="meta mb-2">Cerita momen ini</h4>
+                        <p id="modal-description" class="hand text-2xl text-main">
                             Deskripsi media.
                         </p>
                     </div>
@@ -541,12 +427,12 @@
 
                 <!-- Footer Tombol Pop-up -->
                 <div class="pt-6 mt-6 border-t border-adaptive flex items-center justify-between gap-3">
-                    <button onclick="shareCurrentPhoto()" class="px-4 py-2.5 bg-pill hover:opacity-80 text-accent rounded-xl text-xs font-bold transition-all flex items-center gap-2 border border-adaptive">
+                    <button onclick="shareCurrentPhoto()" class="btn-secondary">
                         <i class="fa-solid fa-share-nodes"></i>
-                        <span>Bagikan Tautan</span>
+                        <span>Bagikan tautan</span>
                     </button>
 
-                    <button onclick="closeModal()" class="px-5 py-2.5 bg-[#d44d86] hover:bg-[#b83a6f] text-white rounded-xl text-xs font-bold transition-all">
+                    <button onclick="closeModal()" class="btn-primary">
                         Tutup
                     </button>
                 </div>
@@ -580,13 +466,14 @@
         function toggleTheme() {
             const isCurrentlyDark = document.documentElement.classList.contains('dark');
             const nextDark = !isCurrentlyDark;
-            localStorage.setItem('tresna-theme', nextDark ? 'dark' : 'light');
+            try { localStorage.setItem('tresna-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
             applyTheme(nextDark);
         }
 
         // Inisialisasi tema awal sebelum render
         (function initTheme() {
-            const savedTheme = localStorage.getItem('tresna-theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('tresna-theme'); } catch (e) {}
             if (savedTheme === 'dark') {
                 applyTheme(true);
             } else {
@@ -601,19 +488,19 @@
         const PROFILE_DATA = {
             brandName: "TresnaLens",
             brandSubtitle: "Website tresna ceritanya",
-            heroTitle: "Haiiii Pengunjung!,",
+            heroTitle: "Haiiii pengunjung,",
             heroSubtitle: "selamat datang :>",
             heroDesc: "Ini adalah website yang isinya ga terlalu menarik sih, bingung juga mau isi apa :v",
             aboutTitle: "Halooooo, aku Tresnaa",
             aboutBio: [
                 "aku suka coba coba dan kadang ga bisa sampai beres karena kesulitan yang sulit... tapi kalau minat banget bakalan terus dicobain siii",
-                "jujur gatau mau isi apa lagi di ini."
+                "jujur gatau mau isi apa lagi di sini"
             ],
             avatarImage: "Galeri/foto1.jpeg",
             tags: [
                 { icon: "fa-camera", label: "hape poko ep tuju" },
                 { icon: "fa-sliders", label: "ngedit pake filter tiktok, meitu, beautycam" },
-                { icon: "fa-masks-theater", label: "Cosplay & Portrait Photography" },
+                { icon: "fa-masks-theater", label: "cosplay & foto portrait" },
             ]
         };
 
@@ -701,8 +588,8 @@
             {
                 id: 9,
                 type: "video",
-                title: "Patpat Video Sample",
-                category: "Video Lokal",
+                title: "patpat",
+                category: "video selfie",
                 videoUrl: "https://ik.imagekit.io/tresnafolder/Galeri/patpat.mp4",
                 aspectRatio: "aspect-[9/16]",
                 camera: "Poko Ep Tujuh",
@@ -881,12 +768,14 @@
             {
                 id: 27,
                 type: "image",
-                title: "baju putih",
-                category: "selfie",
-                image: "https://ik.imagekit.io/tresnafolder/Galeri/bajungelamarkerja.jpg",
+                title: "astolpo kerudung",
+                category: "AI Modified",
+                image: "https://ik.imagekit.io/tresnafolder/Galeri/aihijab1.jpeg",
                 aspectRatio: "aspect-[9/16]",
                 camera: "Poko Ep Tujuh",
-                description: "baju lamaran kerja dan ospeg"
+                description: "awww gemes"
+
+
             },
             {
                 id: 28,
@@ -937,6 +826,26 @@
                 aspectRatio: "aspect-[9/16]",
                 camera: "Poko Ep Tujuh",
                 description: "kayaknya ini paling maskulin :V"
+            },
+            {
+                id: 33,
+                type: "image",
+                title: "baju putih",
+                category: "selfie",
+                image: "https://ik.imagekit.io/tresnafolder/Galeri/bajungelamarkerja.jpg",
+                aspectRatio: "aspect-[9/16]",
+                camera: "Poko Ep Tujuh",
+                description: "baju lamaran kerja dan ospeg"
+            },
+            {
+                id: 34,
+                type: "image",
+                title: "kerudung",
+                category: "AI Modified",
+                image: "https://ik.imagekit.io/tresnafolder/Galeri/aihijab2.jpeg",
+                aspectRatio: "aspect-[9/16]",
+                camera: "Poko Ep Tujuh",
+                description: "lucuuu, sukaa"
             }
         ];
 
@@ -978,29 +887,26 @@
                 badgeText: "@shiroinexuvia",
                 link: "https://instagram.com/shiroinexuvia",
                 iconClass: "fa-brands fa-instagram",
-                iconStyle: "background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);",
                 desc: "Koleksi foto aku di Instagram!",
-                actionLabel: "Kunjungi Profil"
+                actionLabel: "Kunjungi profil"
             },
             {
                 id: "youtube",
-                name: "Channel YouTube",
+                name: "YouTube",
                 badgeText: "@trxsnaaa",
                 link: "https://youtube.com/@trxsnaaa",
                 iconClass: "fa-brands fa-youtube",
-                iconStyle: "background-color: #ff0000;",
                 desc: "Koleksi video aku main game & konten random.",
-                actionLabel: "Tonton Video"
+                actionLabel: "Tonton video"
             },
             {
                 id: "whatsapp",
-                name: "WhatsApp Chat",
+                name: "WhatsApp",
                 badgeText: "wangsap",
                 link: "https://wa.me/628817842948",
                 iconClass: "fa-brands fa-whatsapp",
-                iconStyle: "background-color: #25d366;",
                 desc: "Ngobrol ama akuw, bahas apa aja boleh.",
-                actionLabel: "Kirim Pesan"
+                actionLabel: "Kirim pesan"
             },
             {
                 id: "telegram",
@@ -1008,7 +914,6 @@
                 badgeText: "@shiroinexuvia",
                 link: "https://t.me/shiroinexuvia",
                 iconClass: "fa-brands fa-telegram",
-                iconStyle: "background-color: #24A1DE;",
                 desc: "sama aja kek wangsap.",
                 actionLabel: "Buka Telegram"
             },
@@ -1018,9 +923,8 @@
                 badgeText: "Shiroin#6282",
                 copyText: "Shiroin#6282",
                 iconClass: "fa-brands fa-discord",
-                iconStyle: "background-color: #5865F2;",
                 desc: "Username Discord: Shiroin.",
-                actionLabel: "Salin Username"
+                actionLabel: "Salin username"
             },
             {
                 id: "github",
@@ -1028,7 +932,6 @@
                 badgeText: "TresnaNeedHelp",
                 link: "https://github.com/TresnaNeedHelp",
                 iconClass: "fa-brands fa-github",
-                iconStyle: "background-color: #24292e;",
                 desc: "Tempat nyimpen eksperimen koding & website iseng.",
                 actionLabel: "Lihat GitHub"
             },
@@ -1038,7 +941,6 @@
                 badgeText: "Komunitas",
                 link: "https://reddit.com/u/Tresnaaa_",
                 iconClass: "fa-brands fa-reddit-alien",
-                iconStyle: "background-color: #FF4500;",
                 desc: "jarang pake reddit sih.",
                 actionLabel: "Buka Reddit"
             },
@@ -1049,9 +951,8 @@
                 copyText: "1086470031",
                 link: "https://steamcommunity.com",
                 iconClass: "fa-brands fa-steam",
-                iconStyle: "background: linear-gradient(135deg, #171a21, #2a475e);",
                 desc: "Add friend Steam buat mabar game PC bareng!",
-                actionLabel: "Salin Friend Code"
+                actionLabel: "Salin friend code"
             },
             {
                 id: "epicgames",
@@ -1059,7 +960,6 @@
                 badgeText: "Shiroft07",
                 copyText: "Shiroft07",
                 iconClass: "fa-solid fa-gamepad",
-                iconStyle: "background-color: #2f2d2e;",
                 desc: "jarang pake epik gem..",
                 actionLabel: "Salin ID Epic"
             },
@@ -1069,7 +969,6 @@
                 badgeText: "Asia Server",
                 copyText: "8.... rahasia",
                 iconClass: "fa-solid fa-wand-sparkles",
-                iconStyle: "background: linear-gradient(135deg, #4b6cb7, #182848);",
                 desc: "UID Asia: 8..... rahasia..",
                 actionLabel: "Salin UID"
             },
@@ -1079,7 +978,6 @@
                 badgeText: "Mole",
                 copyText: "610540123 (8439)",
                 iconClass: "fa-solid fa-shield-halved",
-                iconStyle: "background: linear-gradient(135deg, #d97706, #92400e);",
                 desc: "ID MLBB: 610540123 (8439) masih cupu :V",
                 actionLabel: "Salin ID MLBB"
             },
@@ -1089,7 +987,6 @@
                 badgeText: "z_shiroft",
                 link: "https://www.roblox.com/id/users/1577672985/profile",
                 iconClass: "fa-solid fa-cubes",
-                iconStyle: "background-color: #1f2937;",
                 desc: "Username Roblox: z_shiroft",
                 actionLabel: "Buka Roblox"
             },
@@ -1099,19 +996,17 @@
                 badgeText: "GD Player",
                 copyText: "Tresnaaa",
                 iconClass: "fa-solid fa-square-caret-right",
-                iconStyle: "background: linear-gradient(135deg, #16a34a, #eab308);",
                 desc: "Username GD: Tresnaaa — lagi grinding demon level :v",
-                actionLabel: "Salin Username GD"
+                actionLabel: "Salin username GD"
             },
             {
                 id: "email",
-                name: "Hubungi Via Email",
+                name: "Email",
                 badgeText: "Surat Elektronik",
                 copyText: "belumada@email.com",
                 iconClass: "fa-solid fa-envelope",
-                iconStyle: "background-color: #d44d86;",
                 desc: "belumada@email.com",
-                actionLabel: "Salin Email"
+                actionLabel: "Salin email"
             }
         ];
 
@@ -1170,8 +1065,8 @@
             // Skill tags
             const tagsContainer = document.getElementById('about-tags-container');
             tagsContainer.innerHTML = PROFILE_DATA.tags.map(t => `
-                <span class="px-3.5 py-1.5 bg-pill text-main text-xs font-bold rounded-xl border border-adaptive flex items-center gap-1.5">
-                    <i class="fa-solid ${t.icon} text-accent"></i>${t.label}
+                <span class="px-3 py-2 bg-pill text-main text-xs font-medium rounded-lg flex items-center gap-2">
+                    <i class="fa-solid ${t.icon} text-sub"></i>${t.label}
                 </span>
             `).join('');
         }
@@ -1181,64 +1076,38 @@
             const container = document.getElementById('masonry-gallery');
             container.innerHTML = '';
 
+            // Foto muncul pelan saat digulir ke layar
+            const revealer = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('shown'); revealer.unobserve(e.target); }
+                });
+            });
+
             GALLERY_DATA.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'masonry-item group cursor-pointer overflow-hidden rounded-2xl footer-adaptive border border-adaptive shadow-sm hover:shadow-xl transition-all duration-300 relative';
-                
-                if (item.type === 'video') {
-                    card.innerHTML = `
-                        <div class="relative overflow-hidden w-full bg-slate-900 ${item.aspectRatio}">
-                            <video src="${item.videoUrl}" 
-                                   muted 
-                                   loop 
-                                   autoplay 
-                                   playsinline
-                                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            </video>
-                            
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#3d1c2a]/90 via-[#3d1c2a]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                                <span class="text-[10px] uppercase font-bold tracking-widest bg-[#d44d86] text-white px-2.5 py-1 rounded-md w-max mb-2">
-                                    ${item.category}
-                                </span>
-                                <h3 class="text-base sm:text-lg font-bold leading-tight drop-shadow-sm">${item.title}</h3>
-                                <p class="text-xs text-rose-100 mt-1 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-film text-[#ffb5d6]"></i> Klik untuk putar dengan suara
-                                </p>
-                            </div>
-
-                            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#d44d86]/90 backdrop-blur-md text-white flex items-center justify-center shadow-md">
-                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    card.innerHTML = `
-                        <div class="relative overflow-hidden w-full ${item.aspectRatio}">
-                            <img src="${item.image}" 
-                                 alt="${item.title}" 
-                                 loading="lazy"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#3d1c2a]/90 via-[#3d1c2a]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                                <span class="text-[10px] uppercase font-bold tracking-widest bg-[#d44d86] text-white px-2.5 py-1 rounded-md w-max mb-2">
-                                    ${item.category}
-                                </span>
-                                <h3 class="text-base sm:text-lg font-bold leading-tight drop-shadow-sm">${item.title}</h3>
-                                <p class="text-xs text-rose-100 mt-1 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-eye text-[#ffb5d6]"></i> Klik untuk lihat detail
-                                </p>
-                            </div>
-
-                            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/30 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md">
-                                <i class="fa-solid fa-expand text-xs"></i>
-                            </div>
-                        </div>
-                    `;
-                }
-
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'masonry-item print';
+                const media = item.type === 'video'
+                    ? `<video src="${item.videoUrl}" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                       <span class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center"><i class="fa-solid fa-play text-xs"></i></span>`
+                    : `<img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover">`;
+                card.innerHTML = `
+                    <div class="print-photo w-full ${item.aspectRatio}">${media}</div>
+                    <div class="print-caption">
+                        <div class="hand text-2xl text-main">${item.title}</div>
+                        <div class="meta">${item.category}</div>
+                    </div>`;
                 card.addEventListener('click', () => openModalByIndex(index));
                 container.appendChild(card);
+                card.classList.add('reveal');
+                revealer.observe(card);
             });
+
+            // Video hanya diputar saat terlihat di layar
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause());
+            }, { threshold: 0.4 });
+            container.querySelectorAll('video').forEach(v => observer.observe(v));
         }
 
         // RENDER KARIER & PROYEK (BERSUSUN KE BAWAH)
@@ -1270,16 +1139,16 @@
             container.innerHTML = SOCIAL_DATA.map(item => {
                 if (item.copyText) {
                     return `
-                        <div class="card-warm p-6 cursor-pointer group" onclick="copyToClipboard('${item.copyText}', '${item.name} (${item.copyText}) berhasil disalin!')">
+                        <div class="card-warm p-5 cursor-pointer" onclick="copyToClipboard('${item.copyText}', '${item.name} (${item.copyText}) berhasil disalin!')">
                             <div class="flex items-center justify-between mb-4">
-                                <div class="w-12 h-12 rounded-2xl text-white flex items-center justify-center text-xl shadow-md shrink-0" style="${item.iconStyle}">
+                                <div class="w-10 h-10 icon-tile rounded-2xl flex items-center justify-center text-lg shrink-0">
                                     <i class="${item.iconClass}"></i>
                                 </div>
-                                <span class="badge-warm">${item.badgeText}</span>
+                                <span class="meta">${item.badgeText}</span>
                             </div>
-                            <h3 class="text-lg font-bold text-main group-hover:text-accent transition-colors">${item.name}</h3>
-                            <p class="text-xs text-sub mt-1 font-medium">${item.desc}</p>
-                            <div class="mt-5 text-xs font-bold text-accent flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                            <h3 class="text-base font-semibold text-main">${item.name}</h3>
+                            <p class="text-sm text-sub mt-1">${item.desc}</p>
+                            <div class="mt-4 text-sm font-medium text-accent flex items-center gap-2">
                                 <span>${item.actionLabel}</span>
                                 <i class="fa-solid fa-copy"></i>
                             </div>
@@ -1288,16 +1157,16 @@
                 }
 
                 return `
-                    <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="card-warm p-6 group block">
+                    <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="card-warm p-5 block">
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-2xl text-white flex items-center justify-center text-xl shadow-md shrink-0" style="${item.iconStyle}">
+                            <div class="w-10 h-10 icon-tile rounded-2xl flex items-center justify-center text-lg shrink-0">
                                 <i class="${item.iconClass}"></i>
                             </div>
-                            <span class="badge-warm">${item.badgeText}</span>
+                            <span class="meta">${item.badgeText}</span>
                         </div>
-                        <h3 class="text-lg font-bold text-main group-hover:text-accent transition-colors">${item.name}</h3>
-                        <p class="text-xs text-sub mt-1 font-medium">${item.desc}</p>
-                        <div class="mt-5 text-xs font-bold text-accent flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                        <h3 class="text-base font-semibold text-main">${item.name}</h3>
+                        <p class="text-sm text-sub mt-1">${item.desc}</p>
+                        <div class="mt-4 text-sm font-medium text-accent flex items-center gap-2">
                             <span>${item.actionLabel}</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </div>
@@ -1404,7 +1273,7 @@
 
         function shareCurrentPhoto() {
             const item = GALLERY_DATA[currentModalIndex];
-            copyToClipboard(window.location.href, `Tautan "${item.title}" berhasil disalin!`);
+            copyToClipboard(window.location.href.split('#')[0] + '#media-' + item.id, `Tautan "${item.title}" berhasil disalin!`);
         }
 
         function showToast(msg) {
@@ -1441,6 +1310,13 @@
             renderProjects();
             renderSocialMedia();
             switchPage('home');
+
+            // Buka media langsung dari tautan yang dibagikan
+            const shared = window.location.hash.match(/^#media-(\d+)$/);
+            if (shared) {
+                switchPage('gallery');
+                openModalById(Number(shared[1]));
+            }
         };
     </script>
 </body>
